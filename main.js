@@ -1,6 +1,6 @@
 'use strict';
 /* =====================================================================
- *  Better Midcord Studio — processus principal
+ *  Better Midcord — processus principal
  *  Crée des cadres d'avatar (.mcframe), des nameplates (.mcplate)
  *  et des thèmes (.theme.css) pour Midcord.
  * ===================================================================== */
@@ -8,6 +8,9 @@ const { app, BrowserWindow, ipcMain, dialog, shell, Menu } = require('electron')
 const path = require('path');
 const fs = require('fs');
 const presence = require('./ednid-presence');
+
+// L'appli s'appelait « Better Midcord Studio » : on garde le même dossier de données (projets en cours)
+app.setPath('userData', path.join(app.getPath('appData'), 'Better Midcord Studio'));
 
 let win = null;
 const MAX_FILE = 8 * 1024 * 1024;
@@ -20,7 +23,7 @@ const safeName = s => String(s || 'mon-theme').normalize('NFD').replace(/[̀-ͯ]
 function createWindow() {
   win = new BrowserWindow({
     width: 1360, height: 860, minWidth: 1080, minHeight: 680,
-    backgroundColor: '#14151a', title: 'Better Midcord Studio', autoHideMenuBar: true,
+    backgroundColor: '#14151a', title: 'Better Midcord', autoHideMenuBar: true,
     icon: path.join(__dirname, 'build', 'icon.ico'),
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false },
   });

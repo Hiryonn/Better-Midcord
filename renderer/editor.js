@@ -421,7 +421,7 @@ function exportDoc(t) {
     name: (doc.name || '').slice(0, 40) || (t === 'frame' ? 'Cadre' : 'Nameplate'),
     author: (doc.author || '').slice(0, 40),
     created: new Date().toISOString(),
-    app: 'Better Midcord Studio',
+    app: 'Better Midcord',
     svg: renderSVG(doc),
     project: { type: t, name: doc.name, author: doc.author, layers: doc.layers },
   };

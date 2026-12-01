@@ -1,6 +1,6 @@
 'use strict';
 /* =====================================================================
- *  Better Midcord Studio — moteur de dessin
+ *  Better Midcord — moteur de dessin
  *  Un projet = une liste de calques. Le moteur en fait un SVG animé
  *  (animations SMIL : elles tournent aussi quand Midcord l'affiche en image).
  *

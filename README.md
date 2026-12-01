@@ -1,4 +1,6 @@
-# Better Midcord Studio
+# Better Midcord
+
+*(anciennement Better Midcord Studio)*
 
 Crée tes **cadres d'avatar**, tes **nameplates** et tes **thèmes** pour [Midcord](https://github.com/Hiryonn/Ednid-Chat), puis échange-les avec tes amis sous forme de fichiers.
 
@@ -54,4 +56,4 @@ npm install
 npm start
 ```
 
-`construire-exe.bat` construit le logiciel dans `dist\win-unpacked`. Publier une version : `publier-logiciel.bat` (ou un tag `v1.2.3`), le workflow `.github/workflows/release.yml` publie `Better-Midcord-Studio-win.zip`.
+`construire-exe.bat` construit le logiciel dans `dist\win-unpacked`. Publier une version : `publier-logiciel.bat` (ou un tag `v1.2.3`), le workflow `.github/workflows/release.yml` publie `Better-Midcord-win.zip`.

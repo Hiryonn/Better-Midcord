@@ -36,7 +36,7 @@ const THEME_PRESETS = [
 const TH = { doc: null };
 function defaultTheme() {
   const p = THEME_PRESETS[0];
-  return { name: 'Mon thème', author: LS.get('author', ''), description: 'Créé avec Better Midcord Studio', version: '1.0.0', light: p.light, colors: { ...p.colors },
+  return { name: 'Mon thème', author: LS.get('author', ''), description: 'Créé avec Better Midcord', version: '1.0.0', light: p.light, colors: { ...p.colors },
     radius: 10, font: '', fontSize: 0, image: null, imageBlur: 0, imageDim: .35, panels: .82, css: '' };
 }
 function loadTheme() {

@@ -1,6 +1,6 @@
 'use strict';
 /* =====================================================================
- *  Better Midcord Studio — démarrage, onglets, barre du haut
+ *  Better Midcord — démarrage, onglets, barre du haut
  * ===================================================================== */
 const App = {
   mode: LS.get('mode', 'frame'),
@@ -16,12 +16,12 @@ const App = {
     App.updateTitle();
     const label = { frame: 'Crée un cadre d’avatar', plate: 'Crée une nameplate', theme: 'Crée un thème' }[m];
     const name = m === 'theme' ? TH.doc.name : ED.docs[m].name;
-    window.studio?.presence(label, name ? `« ${name} »` : 'Better Midcord Studio').catch(() => {});
+    window.studio?.presence(label, name ? `« ${name} »` : 'Better Midcord').catch(() => {});
   },
   updateTitle() {
     const m = App.mode;
     const name = m === 'theme' ? TH.doc?.name : ED.docs[m]?.name;
-    document.title = `${App.dirty[m] ? '• ' : ''}${name || 'Sans titre'} — Better Midcord Studio`;
+    document.title = `${App.dirty[m] ? '• ' : ''}${name || 'Sans titre'} — Better Midcord`;
   },
 };
 
