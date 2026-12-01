@@ -1,0 +1,40 @@
+{
+  "name": "better-midcord-studio",
+  "productName": "Better Midcord Studio",
+  "version": "1.0.0",
+  "description": "Crée tes cadres d'avatar, nameplates et thèmes pour Midcord.",
+  "main": "main.js",
+  "author": "Ednid Factory",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win dir --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.ednidfactory.bmstudio",
+    "productName": "Better Midcord Studio",
+    "copyright": "© Ednid Factory",
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "ednid-presence.js",
+      "renderer/**",
+      "build/icon.ico",
+      "!node_modules/**/*"
+    ],
+    "win": {
+      "target": [
+        "dir"
+      ],
+      "icon": "build/icon.ico"
+    }
+  }
+}
