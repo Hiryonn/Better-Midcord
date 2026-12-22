@@ -1,7 +1,7 @@
 {
   "name": "better-midcord-studio",
   "productName": "Better Midcord",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Crée tes cadres d'avatar, nameplates et thèmes pour Midcord.",
   "main": "main.js",
   "author": "Ednid Factory",
