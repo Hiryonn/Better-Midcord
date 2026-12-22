@@ -35,6 +35,11 @@
         "dir"
       ],
       "icon": "build/icon.ico"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "build/icon.png",
+      "category": "public.app-category.graphics-design"
     }
   }
 }

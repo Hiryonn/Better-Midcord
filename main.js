@@ -24,10 +24,10 @@ function createWindow() {
   win = new BrowserWindow({
     width: 1360, height: 860, minWidth: 1080, minHeight: 680,
     backgroundColor: '#14151a', title: 'Better Midcord', autoHideMenuBar: true,
-    icon: path.join(__dirname, 'build', 'icon.ico'),
+    ...(process.platform === 'darwin' ? {} : { icon: path.join(__dirname, 'build', 'icon.ico') }),
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false },
   });
-  win.removeMenu();
+  if (process.platform !== 'darwin') win.removeMenu();
   win.loadFile(path.join(__dirname, 'renderer', 'index.html'));
   win.webContents.setWindowOpenHandler(({ url }) => {
     if (/^https?:\/\//.test(url)) shell.openExternal(url);
@@ -56,7 +56,12 @@ else {
     if (f) sendOpenFile(f);
   });
   app.whenReady().then(() => {
-    Menu.setApplicationMenu(null);
+    // Mac : sans menu, ⌘C, ⌘V et ⌘Q ne marchent pas
+    if (process.platform === 'darwin') Menu.setApplicationMenu(Menu.buildFromTemplate([
+      { label: app.name, submenu: [{ role: 'hide', label: 'Masquer' }, { role: 'quit', label: 'Quitter' }] },
+      { label: 'Édition', submenu: [{ role: 'cut', label: 'Couper' }, { role: 'copy', label: 'Copier' }, { role: 'paste', label: 'Coller' }, { role: 'selectAll', label: 'Tout sélectionner' }] },
+    ]));
+    else Menu.setApplicationMenu(null);
     createWindow();
   });
 }
