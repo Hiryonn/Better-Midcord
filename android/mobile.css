@@ -37,7 +37,7 @@
   body:not([data-panneau="apercu"]) .theme .left { display: flex; }
   /* L'aperçu garde la largeur d'un écran de PC : on le fait glisser du doigt */
   .theme .th-preview { display: block !important; overflow-x: auto; overflow-y: hidden; }
-  .theme .th-frame { width: 900px; height: 100%; pointer-events: none; zoom: .7; }
+  .theme .th-frame { width: 900px; height: 142.8%; pointer-events: none; transform: scale(.7); transform-origin: 0 0; }
   .theme .center .panel-title .muted { display: none; }
   body:has(.work.theme) .m-panneaux [data-p="calques"] { display: none; }
 
